@@ -43,6 +43,10 @@ const Home = () => {
   const [hasMore, setHasMore] = useState(true)
   const ITEMS_PER_PAGE = 10
 
+  const handleWhatsAppContact = (admin) => {
+    window.open(admin.whatsappDeepLink, '_blank')
+  }
+
   // Randomly select an admin on page load
   useEffect(() => {
     const admins = APP_CONFIG.admins
@@ -151,7 +155,7 @@ const Home = () => {
 
       <div className="container mx-auto py-8 px-4">
         {/* Hero Section */}
-        <Card className="mb-8 text-center">
+        <Card className="mb-8 text-center bg-card border-border">
           <CardHeader>
             <Avatar className="mx-auto h-24 w-24 mb-4">
               <AvatarImage src={APP_CONFIG.logo} alt={APP_CONFIG.name} />
@@ -177,7 +181,7 @@ const Home = () => {
         </Card>
 
         {/* Admin Contact Panel */}
-        <Card className="mb-8">
+        <Card className="mb-8 bg-card border-border">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-lg font-semibold">Contact Admin</CardTitle>
           </CardHeader>
@@ -225,21 +229,19 @@ const Home = () => {
             />
           </div>
 
-          <ScrollArea className="w-full whitespace-nowrap rounded-md border">
-            <div className="flex w-max space-x-2 p-4">
-              {categories.map(category => (
-                <Button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  variant={selectedCategory === category ? "default" : "outline"}
-                  className="rounded-full"
-                >
-                  {category === 'all' ? 'All' : category.toUpperCase()}
-                </Button>
-              ))}
-            </div>
-            <ScrollBar orientation="horizontal" />
-          </ScrollArea>
+          <div className="grid grid-cols-2 gap-2 p-4 rounded-md border bg-card">
+            {categories.map(category => (
+              <Button
+                key={category}
+                onClick={() => setSelectedCategory(category)}
+                variant={selectedCategory === category ? "default" : "outline"}
+                className="rounded-full text-sm"
+                size="sm"
+              >
+                {category === 'all' ? 'All' : category.toUpperCase()}
+              </Button>
+            ))}
+          </div>
         </div>
 
         {/* Groups Section */}
@@ -255,7 +257,7 @@ const Home = () => {
               </p>
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4">
               {filteredGroups.map(group => (
                 <GroupCard key={group.id} group={group} />
               ))}
